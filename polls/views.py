@@ -1,8 +1,10 @@
 from datetime import timedelta
 
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Count, Q
-from django.shortcuts import get_object_or_404, redirect
+from django.http import Http404
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -35,7 +37,9 @@ class PollListView(ListView):
 
     def get_context_data(self, **kwargs):
         sort = "populer" if self.is_popular() else "yeni"
-        return super().get_context_data(sort=sort, **kwargs)
+        context = super().get_context_data(sort=sort, **kwargs)
+        services.prepare_cards(context["polls"], self.request)
+        return context
 
 
 class PollDetailView(DetailView):
@@ -44,6 +48,10 @@ class PollDetailView(DetailView):
 
     def get_queryset(self):
         return Poll.objects.visible().for_cards()
+
+    def get_context_data(self, **kwargs):
+        services.prepare_cards([self.object], self.request)
+        return super().get_context_data(**kwargs)
 
 
 class PollCreateView(LoginRequiredMixin, FormView):
@@ -75,6 +83,44 @@ class MyPollsView(LoginRequiredMixin, ListView):
 
     def get_queryset(self):
         return Poll.objects.filter(author=self.request.user).for_cards()
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        services.prepare_cards(context["polls"], self.request)
+        return context
+
+
+@require_POST
+def vote(request, pk):
+    poll = get_object_or_404(Poll.objects.visible(), pk=pk)
+    # Seçenek yalnızca bu anketin içinden aranır.
+    chosen = request.POST.get("option")
+    option = next((o for o in poll.options.all() if str(o.pk) == chosen), None)
+    if option is None:
+        raise Http404
+
+    voter_key = ""
+    if request.user.is_authenticated:
+        voted = services.cast_vote(option, user=request.user)
+    else:
+        voter_key = services.get_voter_key(request) or services.new_voter_key()
+        voted = services.cast_vote(option, voter_key=voter_key)
+        # Kart, çerez henüz tarayıcıya gitmeden doğru çizilsin.
+        request.voter_key = voter_key
+    notice = "" if voted else "Bu ankette zaten oy verdin."
+
+    if request.headers.get("X-Requested-With") == "fetch":
+        poll = get_object_or_404(Poll.objects.visible().for_cards(), pk=pk)
+        services.prepare_cards([poll], request)
+        context = {"poll": poll, "notice": notice, "is_detail": "detail" in request.POST}
+        response = render(request, "polls/_poll_card.html", context)
+    else:
+        if notice:
+            messages.info(request, notice)
+        response = redirect("poll_detail", pk=pk)
+    if voter_key:
+        services.set_voter_cookie(response, voter_key)
+    return response
 
 
 @require_POST

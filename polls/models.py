@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.db import models
-from django.db.models import Q
+from django.db.models import Count, Prefetch, Q
 
 
 class PollQuerySet(models.QuerySet):
@@ -9,7 +9,9 @@ class PollQuerySet(models.QuerySet):
         return self.filter(is_hidden=False)
 
     def for_cards(self):
-        return self.select_related("author").prefetch_related("options")
+        """Kart için gereken her şey; `services.prepare_cards` ile birlikte kullanılır."""
+        options = Option.objects.annotate(vote_count=Count("votes"))
+        return self.select_related("author").prefetch_related(Prefetch("options", options))
 
 
 class Poll(models.Model):

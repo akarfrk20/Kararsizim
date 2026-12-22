@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}kararsızım{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="{% static 'js/vote.js' %}" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -24,6 +25,7 @@
     </nav>
   </header>
   <main>
+    {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
     {% block content %}{% endblock %}
   </main>
 </body>

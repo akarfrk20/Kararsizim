@@ -531,12 +531,12 @@ uygula ve dur.
 
 ### Faz 3: Oylama
 
-- [ ] `polls/services.py`: oy verme ve anonim oyları hesaba aktarma
-- [ ] İmzalı `voter_id` çerezi: `HttpOnly`, `SameSite=Lax`, canlıda `Secure`, 1 yıl
-- [ ] `user_logged_in` sinyaliyle anonim oyların aktarılması
-- [ ] `_poll_card.html`: oy öncesi ve sonrası durumlar, akışta ve anket sayfasında aynı parça
-- [ ] `vote.js`: sayfa yenilenmeden oy, istek sürerken düğmeler kilitli, bağlantı hatasında mesaj
-- [ ] Yüzdeler: tam sayıya yuvarlanır, 0 oyda bölme hatası olmaz
+- [x] `polls/services.py`: oy verme ve anonim oyları hesaba aktarma
+- [x] İmzalı `voter_id` çerezi: `HttpOnly`, `SameSite=Lax`, canlıda `Secure`, 1 yıl
+- [x] `user_logged_in` sinyaliyle anonim oyların aktarılması
+- [x] `_poll_card.html`: oy öncesi ve sonrası durumlar, akışta ve anket sayfasında aynı parça
+- [x] `vote.js`: sayfa yenilenmeden oy, istek sürerken düğmeler kilitli, bağlantı hatasında mesaj
+- [x] Yüzdeler: tam sayıya yuvarlanır, 0 oyda bölme hatası olmaz
 
 **Testler:** üye ve misafir oyu, ikisinin de ikinci oyunun reddi, başka anketin seçeneği, oy öncesi yanıtta yüzdelerin bulunmaması, anket sahibinin sonuçları görmesi, giriş sonrası aktarma, çakışan oyda anonim olanın silinmesi, bozulmuş çerez, gizli ankete oy verememe, GET ile oy verilememesi.
 

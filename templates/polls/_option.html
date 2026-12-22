@@ -1,0 +1,1 @@
+<span>{% if option.pk == poll.chosen_option_id %}<span aria-hidden="true">✓ </span><span class="visually-hidden">Senin oyun: </span>{% endif %}{{ option.text }}</span>{% if poll.show_results %} <span class="option-percent">%{{ option.percent }}</span>{% endif %}

@@ -13,7 +13,23 @@
   <h2 class="poll-question"><a href="{% url 'poll_detail' poll.pk %}">{{ poll.question }}</a></h2>
   {% endif %}
   {% if poll.description %}<div class="poll-description">{{ poll.description|linebreaks }}</div>{% endif %}
+  {% if poll.can_vote %}
+  <form method="post" action="{% url 'poll_vote' poll.pk %}" class="vote-form">
+    {% csrf_token %}
+    {% if is_detail %}<input type="hidden" name="detail" value="1">{% endif %}
+    <ul class="poll-options">
+      {% for option in poll.option_list %}
+      <li><button type="submit" name="option" value="{{ option.pk }}" class="option">{% include "polls/_option.html" %}</button></li>
+      {% endfor %}
+    </ul>
+  </form>
+  {% else %}
   <ul class="poll-options">
-    {% for option in poll.options.all %}<li>{{ option.text }}</li>{% endfor %}
+    {% for option in poll.option_list %}
+    <li class="option{% if option.pk == poll.chosen_option_id %} is-chosen{% endif %}">{% include "polls/_option.html" %}</li>
+    {% endfor %}
   </ul>
+  {% endif %}
+  <p class="poll-total">{{ poll.total_votes }} oy</p>
+  <p class="notice" role="status"{% if not notice %} hidden{% endif %}>{{ notice }}</p>
 </article>
