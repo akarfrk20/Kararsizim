@@ -1,0 +1,53 @@
+:root {
+  --bg: #F6F8FF;
+  --surface: #FFFFFF;
+  --ink: #1B1B3A;
+  --ink-soft: #5A5A7A;
+  --line: #E1E5F5;
+  --primary: #3B3BFF;      /* düğme, bağlantı; üstünde beyaz yazı */
+  --danger: #C62839;
+
+  /* seçenek renkleri: canlı ton işaret için, açık ton dolgu için */
+  --opt-1: #FF5C5C;  --opt-1-soft: #FFD6D6;
+  --opt-2: #00B8A9;  --opt-2-soft: #BDF0EA;
+  --opt-3: #FFC53D;  --opt-3-soft: #FFEDBD;
+  --opt-4: #3D7BFF;  --opt-4-soft: #CFDEFF;
+  --opt-5: #FF5FA2;  --opt-5-soft: #FFD3E5;
+
+  --radius: 18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Figtree", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1 {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.15;
+}
+
+a { color: var(--primary); }
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.site-header,
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}

@@ -1,0 +1,9 @@
+.env*
+!.env.example
+.venv/
+db.sqlite3
+staticfiles/
+__pycache__/
+.vercel/
+.idea/
+.DS_Store
