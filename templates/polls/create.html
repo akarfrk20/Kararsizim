@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Anket sor · kararsızım{% endblock %}
+
+{% block content %}
+<h1>Anket sor</h1>
+<form method="post" class="form" id="poll-form">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="field">{{ form.question.as_field_group }}</div>
+  <div class="field">{{ form.description.as_field_group }}</div>
+  <fieldset class="options">
+    <legend>Seçenekler</legend>
+    <p class="helptext">En az 2, en fazla 5. Boş bıraktıkların sayılmaz.</p>
+    {% for field in form.option_fields %}
+    <div class="field option-row">{{ field.as_field_group }}</div>
+    {% endfor %}
+    <button type="button" class="link-button" id="add-option" hidden>+ Seçenek ekle</button>
+  </fieldset>
+  <button type="submit" class="button">Yayınla</button>
+</form>
+<script src="{% static 'js/poll_form.js' %}"></script>
+{% endblock %}

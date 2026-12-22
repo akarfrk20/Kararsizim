@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Kararsız mısın? Bırak kalabalık karar versin.</h1>
+<p><a class="button" href="{% url 'poll_create' %}">Anket sor</a></p>
+<nav class="tabs" aria-label="Sıralama">
+  <a href="?sira=yeni"{% if sort == "yeni" %} aria-current="page"{% endif %}>Yeni</a>
+  <a href="?sira=populer"{% if sort == "populer" %} aria-current="page"{% endif %}>Popüler</a>
+</nav>
+{% for poll in polls %}
+{% include "polls/_poll_card.html" %}
+{% empty %}
+<p>Henüz anket yok. İlk kararsız sen ol!</p>
+{% endfor %}
+{% include "polls/_pagination.html" %}
+{% endblock %}

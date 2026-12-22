@@ -1,10 +1,8 @@
 from django.contrib import admin
 from django.urls import include, path
-from django.views.generic import TemplateView
 
 urlpatterns = [
-    # Geçici ana sayfa; Faz 2'de anket akışıyla değişecek.
-    path("", TemplateView.as_view(template_name="home.html"), name="home"),
+    path("", include("polls.urls")),
     path("", include("accounts.urls")),
     path("yonetim/", admin.site.urls),
 ]

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}{{ poll.question }} · kararsızım{% endblock %}
+
+{% block content %}
+{% include "polls/_poll_card.html" with is_detail=True %}
+{% if poll.author_id == user.pk %}{% include "polls/_delete.html" %}{% endif %}
+<p><a href="{% url 'home' %}">← Tüm anketler</a></p>
+{% endblock %}

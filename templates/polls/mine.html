@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Anketlerim · kararsızım{% endblock %}
+
+{% block content %}
+<h1>Anketlerim</h1>
+<p><a class="button" href="{% url 'poll_create' %}">Anket sor</a></p>
+{% for poll in polls %}
+{% include "polls/_poll_card.html" %}
+{% include "polls/_delete.html" %}
+{% empty %}
+<p>Henüz bir şey sormadın.</p>
+{% endfor %}
+{% include "polls/_pagination.html" %}
+{% endblock %}

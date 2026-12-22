@@ -505,13 +505,13 @@ uygula ve dur.
 
 ### Faz 2: Anketler
 
-- [ ] `Poll`, `Option`, `Vote` modelleri ve migration
-- [ ] Anket oluşturma: 2 seçenek alanıyla açılır, "Seçenek ekle" ile 5'e kadar çıkar, 2'nin altına inmez
-- [ ] JavaScript kapalıysa 5 alanın tamamı görünür
-- [ ] Bölüm 4'teki anket kuralları, anket ve seçenekler tek `transaction` içinde kaydedilir
-- [ ] Ana sayfa akışı (yeni ve popüler), sayfalama, tek anket sayfası
-- [ ] "Anketlerim" sayfası ve onaylı silme
-- [ ] Admin'de anketler ve seçenekler
+- [x] `Poll`, `Option`, `Vote` modelleri ve migration
+- [x] Anket oluşturma: 2 seçenek alanıyla açılır, "Seçenek ekle" ile 5'e kadar çıkar, 2'nin altına inmez
+- [x] JavaScript kapalıysa 5 alanın tamamı görünür
+- [x] Bölüm 4'teki anket kuralları, anket ve seçenekler tek `transaction` içinde kaydedilir
+- [x] Ana sayfa akışı (yeni ve popüler), sayfalama, tek anket sayfası
+- [x] "Anketlerim" sayfası ve onaylı silme
+- [x] Admin'de anketler ve seçenekler
 
 **Testler:** 1 ve 6 seçenek reddi, 2 ve 5 kabulü, tekrar eden seçenek, boş alanların yok sayılması, 24 saatte 11. anket, misafirin yönlendirilmesi, başkasının anketini silememe, akış HTML'inde e-posta bulunmaması, akış sorgu sayısının sabit kalması.
 

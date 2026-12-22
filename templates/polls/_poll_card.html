@@ -1,0 +1,19 @@
+{% load humanize %}
+<article class="poll-card">
+  <p class="poll-meta">
+    <span>@{{ poll.author.username }}</span>
+    <time datetime="{{ poll.created_at|date:'c' }}">{{ poll.created_at|naturaltime }}</time>
+  </p>
+  {% if poll.is_hidden %}<p class="badge">Yayından kaldırıldı</p>{% endif %}
+  {% if is_detail %}
+  <h1 class="poll-question">{{ poll.question }}</h1>
+  {% elif poll.is_hidden %}
+  <h2 class="poll-question">{{ poll.question }}</h2>
+  {% else %}
+  <h2 class="poll-question"><a href="{% url 'poll_detail' poll.pk %}">{{ poll.question }}</a></h2>
+  {% endif %}
+  {% if poll.description %}<div class="poll-description">{{ poll.description|linebreaks }}</div>{% endif %}
+  <ul class="poll-options">
+    {% for option in poll.options.all %}<li>{{ option.text }}</li>{% endfor %}
+  </ul>
+</article>

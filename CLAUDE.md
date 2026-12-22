@@ -27,6 +27,6 @@ python manage.py test accounts.tests.test_setup.SetupTests.test_home_page_opens 
 
 - **Ayarlar:** `config/settings.py` değerleri `.env`'den alır; `ENV_FILE` başka dosya seçer (`ENV_FILE=.env.production` canlı veritabanına bağlanır). `DATABASE_URL` boşsa ve `DEBUG=True` ise SQLite, doluysa Supabase Postgres kullanılır. Pooler yüzünden sunucu taraflı cursor kapalıdır, prepared statement açılmaz.
 - **Üyelik:** `accounts.User` e-postayla giriş yapar (`USERNAME_FIELD = "email"`). E-posta ve kullanıcı adı `save()` içinde küçültülür; `update()` ve `bulk_create()` bunu atlar.
-- **Anketler:** `polls/` şu an boş iskelet, Faz 2-3'te dolacak. Oy mantığı `polls/services.py`'de olacak, tek oy kuralını veritabanı kısıtı sağlayacak.
+- **Anketler:** Yazma işlemleri `polls/services.py`'de. Herkese açık her sorgu `Poll.objects.visible()` ile başlar (gizlenen anketleri eler), kart gösteren sorgular `.for_cards()` ekler. Tek oy kuralını `Vote` üzerindeki veritabanı kısıtları sağlar; oy verme akışı Faz 3'te eklenecek.
 - **Arayüz:** Sunucuda işlenen `templates/` ve `static/`, build adımı yok. JavaScript yalnızca iyileştirmedir: kayıt, anket ve oy onsuz da çalışmalı, kurallar sunucuda doğrulanmalı.
 - **Gizlilik:** E-posta hiçbir herkese açık sayfada, HTML'de veya JSON'da yer almaz; yalnızca `@kullaniciadi` görünür.
