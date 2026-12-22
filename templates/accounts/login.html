@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Giriş yap · kararsızım{% endblock %}
+
+{% block content %}
+<h1>Giriş yap</h1>
+{% include "accounts/_form.html" with submit_label="Giriş yap" %}
+<p>Hesabın yok mu? <a href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Kayıt ol</a></p>
+{% endblock %}

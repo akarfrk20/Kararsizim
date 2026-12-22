@@ -9,6 +9,18 @@
 <body>
   <header class="site-header">
     <a class="logo" href="{% url 'home' %}">kararsızım</a>
+    <nav class="site-nav" aria-label="Üyelik">
+      {% if user.is_authenticated %}
+      <span>@{{ user.username }}</span>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="link-button">Çıkış</button>
+      </form>
+      {% else %}
+      <a href="{% url 'login' %}">Giriş yap</a>
+      <a href="{% url 'signup' %}">Kayıt ol</a>
+      {% endif %}
+    </nav>
   </header>
   <main>
     {% block content %}{% endblock %}

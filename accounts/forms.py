@@ -1,0 +1,73 @@
+from django import forms
+from django.contrib.auth.forms import AuthenticationForm, BaseUserCreationForm, UsernameField
+
+from .models import User
+
+RESERVED_USERNAMES = {"admin", "yonetici", "moderator", "destek", "kararsizim"}
+
+REQUIRED_MESSAGE = "Bu alanı doldurmalısın."
+INVALID_EMAIL_MESSAGE = "Geçerli bir e-posta adresi yazmalısın."
+
+
+class LowercaseUsernameField(UsernameField):
+    # Model doğrulayıcısı yalnızca küçük harf kabul eder; önce küçültülmeli.
+    def to_python(self, value):
+        return super().to_python(value).lower()
+
+
+class SignupForm(BaseUserCreationForm):
+    error_messages = {"password_mismatch": "Parolalar birbiriyle aynı değil."}
+
+    class Meta:
+        model = User
+        fields = ["email", "username"]
+        field_classes = {"username": LowercaseUsernameField}
+        labels = {"email": "E-posta", "username": "Kullanıcı adı"}
+        help_texts = {
+            "email": "Kimseye gösterilmez, yalnızca giriş için.",
+            "username": "Herkes bunu görür. 3-20 karakter; harf (a-z), rakam ve _.",
+        }
+        error_messages = {
+            "email": {
+                "unique": "Bu e-posta ile açılmış bir hesap var.",
+                "invalid": INVALID_EMAIL_MESSAGE,
+            },
+        }
+        widgets = {"email": forms.EmailInput(attrs={"autocomplete": "email"})}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["password1"].label = "Parola"
+        self.fields["password1"].help_text = (
+            "En az 8 karakter. Yalnızca rakamdan oluşmasın, kolay tahmin edilmesin."
+        )
+        self.fields["password2"].label = "Parola (tekrar)"
+        self.fields["password2"].help_text = ""
+        for field in self.fields.values():
+            field.error_messages["required"] = REQUIRED_MESSAGE
+
+    def clean_email(self):
+        return self.cleaned_data["email"].lower()
+
+    def clean_username(self):
+        username = self.cleaned_data["username"]
+        if username in RESERVED_USERNAMES:
+            raise forms.ValidationError("Bu kullanıcı adı kullanılamaz.")
+        return username
+
+
+class LoginForm(AuthenticationForm):
+    username = forms.EmailField(
+        label="E-posta",
+        widget=forms.EmailInput(attrs={"autocomplete": "email", "autofocus": True}),
+        error_messages={"required": REQUIRED_MESSAGE, "invalid": INVALID_EMAIL_MESSAGE},
+    )
+
+    error_messages = {
+        "invalid_login": "E-posta veya parola hatalı.",
+        "inactive": "Bu hesap kapatılmış.",
+    }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["password"].error_messages["required"] = REQUIRED_MESSAGE

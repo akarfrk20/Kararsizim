@@ -480,12 +480,12 @@ uygulama planı göster, sonra yap. Bittiğinde faz sonu rutinini uygula ve dur.
 
 ### Faz 1: Üyelik
 
-- [ ] Kayıt formu: e-posta, kullanıcı adı, parola, parola tekrar
-- [ ] Bölüm 4'teki kullanıcı adı ve e-posta kuralları, ayrılmış adlar
-- [ ] E-posta ile giriş (büyük/küçük harf fark etmez), POST ile çıkış
-- [ ] Güvenli `next` yönlendirmesi
-- [ ] Üst menü: misafirde "Giriş yap" ve "Kayıt ol", üyede `@kullaniciadi` ve "Çıkış"
-- [ ] Türkçe ve anlaşılır hata mesajları
+- [x] Kayıt formu: e-posta, kullanıcı adı, parola, parola tekrar
+- [x] Bölüm 4'teki kullanıcı adı ve e-posta kuralları, ayrılmış adlar
+- [x] E-posta ile giriş (büyük/küçük harf fark etmez), POST ile çıkış
+- [x] Güvenli `next` yönlendirmesi
+- [x] Üst menü: misafirde "Giriş yap" ve "Kayıt ol", üyede `@kullaniciadi` ve "Çıkış"
+- [x] Türkçe ve anlaşılır hata mesajları
 
 **Testler:** başarılı kayıt, aynı e-posta veya kullanıcı adı, `Ali` alınmışken `ali`, `a@b.com` gibi geçersiz ad, ayrılmış ad, farklı harf büyüklüğüyle giriş, dış siteye `next`.
 

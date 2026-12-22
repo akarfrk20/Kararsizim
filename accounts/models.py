@@ -1,6 +1,12 @@
-from django.contrib.auth.models import AbstractUser
+from django.contrib.auth.models import AbstractUser, UserManager as BaseUserManager
 from django.core.validators import RegexValidator
 from django.db import models
+
+
+class UserManager(BaseUserManager):
+    def get_by_natural_key(self, username):
+        # Girişte e-postanın büyük/küçük harfi fark etmesin (yönetim paneli dahil).
+        return super().get_by_natural_key(username.lower())
 
 
 class User(AbstractUser):
@@ -17,6 +23,8 @@ class User(AbstractUser):
         ],
         error_messages={"unique": "Bu kullanıcı adı alınmış."},
     )
+
+    objects = UserManager()
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ["username"]
