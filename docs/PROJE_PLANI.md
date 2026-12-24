@@ -603,10 +603,10 @@ onayımdan sonra diğer sayfalara geç. Bittiğinde faz sonu rutinini uygula ve 
 **Senin yapacakların (sırayla)**
 
 1. [x] GitHub'da özel (private) bir repo aç, kodu gönder.
-2. [ ] Supabase'de proje oluştur, bölge olarak **Frankfurt (eu-central-1)** seç, veritabanı parolasını sakla.
-3. [ ] Supabase proje ayarlarından **Data API'yi kapat** (sebebi Bölüm 5'te).
-4. [ ] Yerelde `.env.production` oluştur: `DATABASE_URL` olarak **Session pooler (5432)** adresini, `SECRET_KEY` olarak canlıda kullanacağın değeri yaz. Bu dosya commit edilmez, içeriğini Claude'a yapıştırma.
-5. [ ] Canlı tabloları ve yönetici hesabını oluştur:
+2. [x] Supabase'de proje oluştur, bölge olarak **Frankfurt (eu-central-1)** seç, veritabanı parolasını sakla.
+3. [x] Supabase proje ayarlarından **Data API'yi kapat** (sebebi Bölüm 5'te).
+4. [x] Yerelde `.env.production` oluştur: `DATABASE_URL` olarak **Session pooler (5432)** adresini, `SECRET_KEY` olarak canlıda kullanacağın değeri yaz. Bu dosya commit edilmez, içeriğini Claude'a yapıştırma.
+5. [x] Canlı tabloları ve yönetici hesabını oluştur:
    ```bash
    ENV_FILE=.env.production python manage.py migrate
    ENV_FILE=.env.production python manage.py createsuperuser
@@ -617,6 +617,8 @@ onayımdan sonra diğer sayfalara geç. Bittiğinde faz sonu rutinini uygula ve 
 > Parolada `@`, `#`, `/` gibi karakterler varsa `DATABASE_URL` içinde URL kodlaması gerekir. En kolayı yalnızca harf ve rakamdan oluşan uzun bir parola üretmektir.
 
 > Sonraki her model değişikliğinde sıra: önce canlı migration (5. adımdaki ilk komut), sonra kodu gönder.
+
+> Data API kapalı olsa da ikinci kilit olarak tüm canlı tablolarda RLS açıktır (Django tablo sahibi olduğu için etkilenmez). Yeni tablo eklenince canlı migration'dan sonra onda da aç: `ALTER TABLE public.<tablo> ENABLE ROW LEVEL SECURITY;`
 
 **Kontrol listesi (canlı adreste)**
 - CSS yükleniyor, `/yonetim/` düzgün görünüyor
