@@ -1,9 +1,12 @@
 {% extends "base.html" %}
 
 {% block title %}{{ poll.question }} · kararsızım{% endblock %}
+{% block og_title %}{{ poll.question }}{% endblock %}
+{% block description %}{% include "polls/_share_text.html" %}{% endblock %}
+{% block og_description %}{% include "polls/_share_text.html" %}{% endblock %}
 
 {% block content %}
 {% include "polls/_poll_card.html" with is_detail=True %}
 {% if poll.author_id == user.pk %}{% include "polls/_delete.html" %}{% endif %}
-<p><a href="{% url 'home' %}">← Tüm anketler</a></p>
+<p><a class="back-link" href="{% url 'home' %}">← Tüm anketler</a></p>
 {% endblock %}

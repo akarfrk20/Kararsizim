@@ -400,7 +400,7 @@ class Vote(models.Model):
 
 ```css
 :root {
-  --bg: #F6F8FF;
+  --bg: #CFD8FF;
   --surface: #FFFFFF;
   --ink: #1B1B3A;
   --ink-soft: #5A5A7A;
@@ -557,12 +557,12 @@ faz sonu rutinini uygula ve dur.
 
 ### Faz 4: Arayüz
 
-- [ ] Bölüm 9'daki tasarımın tüm sayfalara uygulanması, yazı tipi dosyalarının eklenmesi
-- [ ] Oy sonrası renkli dolgu animasyonu
-- [ ] Paylaş düğmesi: telefonda `navigator.share`, yoksa bağlantıyı kopyala
-- [ ] Boş durumlar, başarı ve hata mesajları, 404 ve 500 sayfaları
-- [ ] Favicon, sayfa başlıkları, paylaşım için Open Graph başlık ve açıklaması
-- [ ] Örnek veri komutu: `python manage.py seed_demo` (yalnızca `DEBUG=True` iken çalışır)
+- [x] Bölüm 9'daki tasarımın tüm sayfalara uygulanması, yazı tipi dosyalarının eklenmesi
+- [x] Oy sonrası renkli dolgu animasyonu
+- [x] Paylaş düğmesi: telefonda `navigator.share`, yoksa bağlantıyı kopyala
+- [x] Boş durumlar, başarı ve hata mesajları, 404 ve 500 sayfaları
+- [x] Favicon, sayfa başlıkları, paylaşım için Open Graph başlık ve açıklaması
+- [x] Örnek veri komutu: `python manage.py seed_demo` (yalnızca `DEBUG=True` iken çalışır)
 
 **Kontrol listesi**
 - 360 px, 768 px ve 1280 px genişlikte taşma yok

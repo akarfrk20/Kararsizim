@@ -29,6 +29,7 @@
         const template = document.createElement("template");
         template.innerHTML = await response.text();
         const newCard = template.content.querySelector(".poll-card");
+        newCard.classList.add("just-voted"); // Dolgu animasyonunu başlatır.
         card.replaceWith(newCard);
         // Basılan düğme yok oldu; klavye ve ekran okuyucu kartta kalsın.
         newCard.tabIndex = -1;

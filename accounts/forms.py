@@ -36,7 +36,7 @@ class SignupForm(BaseUserCreationForm):
         widgets = {"email": forms.EmailInput(attrs={"autocomplete": "email"})}
 
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+        super().__init__(*args, label_suffix="", **kwargs)
         self.fields["password1"].label = "Parola"
         self.fields["password1"].help_text = (
             "En az 8 karakter. Yalnızca rakamdan oluşmasın, kolay tahmin edilmesin."
@@ -69,5 +69,5 @@ class LoginForm(AuthenticationForm):
     }
 
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+        super().__init__(*args, label_suffix="", **kwargs)
         self.fields["password"].error_messages["required"] = REQUIRED_MESSAGE

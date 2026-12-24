@@ -19,17 +19,22 @@
     {% if is_detail %}<input type="hidden" name="detail" value="1">{% endif %}
     <ul class="poll-options">
       {% for option in poll.option_list %}
-      <li><button type="submit" name="option" value="{{ option.pk }}" class="option">{% include "polls/_option.html" %}</button></li>
+      <li><button type="submit" name="option" value="{{ option.pk }}" class="option opt-{{ forloop.counter }}{% if poll.show_results %} has-result{% endif %}"{% if poll.show_results %} style="--percent: {{ option.percent }}"{% endif %}>{% include "polls/_option.html" %}</button></li>
       {% endfor %}
     </ul>
   </form>
   {% else %}
   <ul class="poll-options">
     {% for option in poll.option_list %}
-    <li class="option{% if option.pk == poll.chosen_option_id %} is-chosen{% endif %}">{% include "polls/_option.html" %}</li>
+    <li class="option opt-{{ forloop.counter }} has-result{% if option.pk == poll.chosen_option_id %} is-chosen{% endif %}" style="--percent: {{ option.percent }}">{% include "polls/_option.html" %}</li>
     {% endfor %}
   </ul>
   {% endif %}
-  <p class="poll-total">{{ poll.total_votes }} oy</p>
+  <div class="poll-footer">
+    <p>{{ poll.total_votes }} oy</p>
+    {% if not poll.is_hidden %}
+    <button type="button" class="link-button share-button" data-url="{% url 'poll_detail' poll.pk %}" data-title="{{ poll.question }}"><span role="status">Paylaş</span></button>
+    {% endif %}
+  </div>
   <p class="notice" role="status"{% if not notice %} hidden{% endif %}>{{ notice }}</p>
 </article>

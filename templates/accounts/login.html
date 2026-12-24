@@ -4,6 +4,8 @@
 
 {% block content %}
 <h1>Giriş yap</h1>
+<div class="panel">
 {% include "accounts/_form.html" with submit_label="Giriş yap" %}
-<p>Hesabın yok mu? <a href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Kayıt ol</a></p>
+<p class="panel-footer">Hesabın yok mu? <a href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Kayıt ol</a></p>
+</div>
 {% endblock %}

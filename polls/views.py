@@ -72,6 +72,7 @@ class PollCreateView(LoginRequiredMixin, FormView):
                 "Biraz sonra tekrar dene.",
             )
             return self.form_invalid(form)
+        messages.success(self.request, "Anketin yayında! Bağlantısını paylaş, oylar gelsin.")
         return redirect("poll_detail", pk=poll.pk)
 
 
@@ -127,4 +128,5 @@ def vote(request, pk):
 def delete_poll(request, pk):
     # Sahibi olmayan herkes (misafir dahil) 404 görür.
     get_object_or_404(Poll, pk=pk, author_id=request.user.pk).delete()
+    messages.success(request, "Anketin silindi.")
     return redirect("my_polls")

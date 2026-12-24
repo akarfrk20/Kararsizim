@@ -10,6 +10,7 @@ Tek doğruluk kaynağı `docs/PROJE_PLANI.md`: iş kuralları Bölüm 4, veri mo
 ```bash
 source .venv/bin/activate                # Python 3.12; ilk kurulumda .env.example -> .env
 python manage.py runserver               # http://localhost:8000
+python manage.py seed_demo               # örnek anketler, yalnızca DEBUG=True
 python manage.py check
 python manage.py makemigrations --check
 python manage.py test                    # tümü

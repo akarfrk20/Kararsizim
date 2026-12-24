@@ -4,20 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}kararsızım{% endblock %}</title>
+  <meta name="description" content="{% block description %}Kararsız kaldığın konuyu sor, kalabalık karar versin.{% endblock %}">
+  <meta property="og:site_name" content="kararsızım">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:title" content="{% block og_title %}Kararsız mısın? Bırak kalabalık karar versin.{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Kararsız kaldığın konuyu sor, kalabalık karar versin.{% endblock %}">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="preload" href="{% static 'fonts/figtree-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
   <script src="{% static 'js/vote.js' %}" defer></script>
+  <script src="{% static 'js/share.js' %}" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="{% url 'home' %}">kararsızım</a>
+    <a class="logo" href="{% url 'home' %}">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="4" width="24" height="8" rx="4" fill="#FF5C5C"/>
+        <rect x="1" y="14" width="15" height="8" rx="4" fill="#00B8A9"/>
+      </svg>
+      kararsızım
+    </a>
     <nav class="site-nav" aria-label="Üyelik">
       {% if user.is_authenticated %}
-      <span>@{{ user.username }}</span>
-      <a href="{% url 'my_polls' %}">Anketlerim</a>
-      <form method="post" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button type="submit" class="link-button">Çıkış</button>
-      </form>
+      <details class="user-menu">
+        <summary><span>@{{ user.username }}</span></summary>
+        <div class="user-menu-panel">
+          <a href="{% url 'my_polls' %}">Anketlerim</a>
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="link-button">Çıkış</button>
+          </form>
+        </div>
+      </details>
       {% else %}
       <a href="{% url 'login' %}">Giriş yap</a>
       <a href="{% url 'signup' %}">Kayıt ol</a>

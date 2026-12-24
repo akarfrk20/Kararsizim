@@ -1,5 +1,6 @@
 from urllib.parse import urlsplit
 
+from django.contrib import messages
 from django.contrib.auth import login, views as auth_views
 from django.http import HttpResponseRedirect
 from django.urls import reverse
@@ -39,7 +40,9 @@ class SignupView(GuestPageMixin, FormView):
     next_page = "home"
 
     def form_valid(self, form):
-        login(self.request, form.save())
+        user = form.save()
+        login(self.request, user)
+        messages.success(self.request, f"Hoş geldin, @{user.username}!")
         return HttpResponseRedirect(self.get_success_url())
 
     def get_context_data(self, **kwargs):

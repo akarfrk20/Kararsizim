@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Sayfa bulunamadı · kararsızım{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Bu sayfayı bulamadık.</h1>
+  <p>Anket silinmiş ya da bağlantı yanlış olabilir.</p>
+  <a class="button" href="{% url 'home' %}">Anketlere dön</a>
+</section>
+{% endblock %}

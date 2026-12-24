@@ -51,7 +51,7 @@ class PollForm(forms.Form):
     )
 
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+        super().__init__(*args, label_suffix="", **kwargs)
         self.option_names = [f"option_{n}" for n in range(1, MAX_OPTIONS + 1)]
         for number, name in enumerate(self.option_names, start=1):
             self.fields[name] = forms.CharField(
