@@ -87,3 +87,49 @@ class Vote(models.Model):
                 name="vote_has_one_owner",
             ),
         ]
+
+
+class Report(models.Model):
+    class Reason(models.TextChoices):
+        SPAM = "spam", "Spam veya reklam"
+        ABUSE = "abuse", "Hakaret, nefret veya zorbalık"
+        SEXUAL = "sexual", "Cinsel içerik"
+        VIOLENCE = "violence", "Şiddet veya kendine zarar verme"
+        PRIVACY = "privacy", "Birinin kişisel bilgisi"
+        OTHER = "other", "Başka bir sebep"
+
+    poll = models.ForeignKey(
+        Poll, on_delete=models.CASCADE, related_name="reports", verbose_name="anket"
+    )
+    reason = models.CharField("sebep", max_length=20, choices=Reason)
+    note = models.TextField("not", max_length=300, blank=True)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="reports",
+        null=True,
+        blank=True,
+        verbose_name="bildiren",
+    )
+    voter_key = models.CharField(max_length=36, blank=True, default="")
+    created_at = models.DateTimeField("tarih", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "bildirim"
+        verbose_name_plural = "bildirimler"
+        ordering = ["-created_at", "-id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["poll", "user"],
+                condition=Q(user__isnull=False),
+                name="one_report_per_user",
+            ),
+            models.UniqueConstraint(
+                fields=["poll", "voter_key"],
+                condition=~Q(voter_key=""),
+                name="one_report_per_anonymous",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.get_reason_display()}: {self.poll}"

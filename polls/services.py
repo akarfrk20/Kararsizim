@@ -6,7 +6,7 @@ from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 
-from .models import Option, Poll, Vote
+from .models import Option, Poll, Report, Vote
 
 DAILY_POLL_LIMIT = 10
 
@@ -55,6 +55,15 @@ def new_voter_key():
     return str(uuid.uuid4())
 
 
+def identify_voter(request):
+    """İşlemi yapan kişi: üye ya da çerez kimliği. Çerezi olmayana yeni kimlik verir."""
+    if request.user.is_authenticated:
+        return {"user": request.user, "voter_key": ""}
+    # İstekte saklanır; kart, çerez henüz tarayıcıya gitmeden doğru çizilsin.
+    request.voter_key = get_voter_key(request) or new_voter_key()
+    return {"user": None, "voter_key": request.voter_key}
+
+
 def cast_vote(option, user=None, voter_key=""):
     """Oyu kaydeder. Kişi bu ankette zaten oy verdiyse False döner."""
     try:
@@ -64,6 +73,18 @@ def cast_vote(option, user=None, voter_key=""):
             )
     except IntegrityError:
         # Tek oy kuralını veritabanı kısıtı sağlar; çift tıklama buraya düşer.
+        return False
+    return True
+
+
+def report_poll(poll, reason, note="", user=None, voter_key=""):
+    """Bildirimi kaydeder. Kişi bu anketi zaten bildirdiyse False döner."""
+    try:
+        with transaction.atomic():
+            Report.objects.create(
+                poll=poll, reason=reason, note=note, user=user, voter_key=voter_key
+            )
+    except IntegrityError:
         return False
     return True
 

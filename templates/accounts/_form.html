@@ -5,5 +5,12 @@
   {% for field in form %}
   <div class="field">{{ field.as_field_group }}</div>
   {% endfor %}
+  {% if with_trap %}
+  {# Bot tuzağı: insan görmez, otomatik dolduran yakalanır. #}
+  <div class="trap" aria-hidden="true">
+    <label for="id_website">Burayı boş bırak</label>
+    <input type="text" name="website" id="id_website" tabindex="-1" autocomplete="off">
+  </div>
+  {% endif %}
   <button type="submit" class="button">{{ submit_label }}</button>
 </form>

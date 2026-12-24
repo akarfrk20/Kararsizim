@@ -11,7 +11,7 @@ from django.views.decorators.http import require_POST
 from django.views.generic import DetailView, FormView, ListView
 
 from . import services
-from .forms import PollForm
+from .forms import PollForm, ReportForm
 from .models import Poll
 
 POPULAR_WINDOW = timedelta(days=7)
@@ -100,14 +100,8 @@ def vote(request, pk):
     if option is None:
         raise Http404
 
-    voter_key = ""
-    if request.user.is_authenticated:
-        voted = services.cast_vote(option, user=request.user)
-    else:
-        voter_key = services.get_voter_key(request) or services.new_voter_key()
-        voted = services.cast_vote(option, voter_key=voter_key)
-        # Kart, çerez henüz tarayıcıya gitmeden doğru çizilsin.
-        request.voter_key = voter_key
+    voter = services.identify_voter(request)
+    voted = services.cast_vote(option, **voter)
     notice = "" if voted else "Bu ankette zaten oy verdin."
 
     if request.headers.get("X-Requested-With") == "fetch":
@@ -119,9 +113,32 @@ def vote(request, pk):
         if notice:
             messages.info(request, notice)
         response = redirect("poll_detail", pk=pk)
-    if voter_key:
-        services.set_voter_cookie(response, voter_key)
+    if voter["voter_key"]:
+        services.set_voter_cookie(response, voter["voter_key"])
     return response
+
+
+class ReportView(FormView):
+    template_name = "polls/report.html"
+    form_class = ReportForm
+
+    def dispatch(self, request, *args, **kwargs):
+        self.poll = get_object_or_404(Poll.objects.visible(), pk=kwargs["pk"])
+        return super().dispatch(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        voter = services.identify_voter(self.request)
+        if services.report_poll(self.poll, **form.cleaned_data, **voter):
+            messages.success(self.request, "Teşekkürler, bildirimini aldık. İnceleyeceğiz.")
+        else:
+            messages.info(self.request, "Bu anketi zaten bildirmiştin.")
+        response = redirect("poll_detail", pk=self.poll.pk)
+        if voter["voter_key"]:
+            services.set_voter_cookie(response, voter["voter_key"])
+        return response
+
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(poll=self.poll, **kwargs)
 
 
 @require_POST

@@ -46,6 +46,12 @@ class SignupForm(BaseUserCreationForm):
         for field in self.fields.values():
             field.error_messages["required"] = REQUIRED_MESSAGE
 
+    def clean(self):
+        # Görünmez tuzak alan (_form.html) doluysa gönderen büyük ihtimalle bottur.
+        if self.data.get("website"):
+            raise forms.ValidationError("Kaydın tamamlanamadı. Formu yeniden doldurup dene.")
+        return super().clean()
+
     def clean_email(self):
         return self.cleaned_data["email"].lower()
 

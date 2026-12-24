@@ -2,6 +2,8 @@ import unicodedata
 
 from django import forms
 
+from .models import Report
+
 MIN_OPTIONS = 2
 MAX_OPTIONS = 5
 
@@ -26,6 +28,25 @@ class DescriptionField(forms.CharField):
     # Tarayıcı satır sonunu \r\n gönderir; tek karakter sayılsın.
     def to_python(self, value):
         return super().to_python(value).replace("\r\n", "\n")
+
+
+class ReportForm(forms.Form):
+    reason = forms.ChoiceField(
+        label="Sorun ne?",
+        choices=Report.Reason,
+        widget=forms.RadioSelect,
+        error_messages={"required": "Bir sebep seçmelisin."},
+    )
+    note = DescriptionField(
+        label="Eklemek istediğin bir şey var mı? (isteğe bağlı)",
+        max_length=300,
+        required=False,
+        widget=forms.Textarea(attrs={"rows": 3}),
+        error_messages={"max_length": "Not en fazla 300 karakter olabilir."},
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, label_suffix="", **kwargs)
 
 
 class PollForm(forms.Form):

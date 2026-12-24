@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Anketi bildir · kararsızım{% endblock %}
+
+{% block content %}
+<h1>Anketi bildir</h1>
+<form method="post" class="form panel">
+  {% csrf_token %}
+  <p class="report-question">“{{ poll.question }}”</p>
+  {{ form.non_field_errors }}
+  <div class="field">{{ form.reason.as_field_group }}</div>
+  <div class="field">{{ form.note.as_field_group }}</div>
+  <button type="submit" class="button">Bildir</button>
+</form>
+<p><a class="back-link" href="{% url 'poll_detail' poll.pk %}">← Ankete dön</a></p>
+{% endblock %}

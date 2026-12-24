@@ -33,6 +33,7 @@
   <div class="poll-footer">
     <p>{{ poll.total_votes }} oy</p>
     {% if not poll.is_hidden %}
+    {% if poll.author_id != user.pk %}<a class="report-link" href="{% url 'poll_report' poll.pk %}" rel="nofollow">Bildir</a>{% endif %}
     <button type="button" class="link-button share-button" data-url="{% url 'poll_detail' poll.pk %}" data-title="{{ poll.question }}"><span role="status">Paylaş</span></button>
     {% endif %}
   </div>

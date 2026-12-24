@@ -375,6 +375,7 @@ class Vote(models.Model):
 | `/anket/<id>/` | GET | Herkes | Tek anket, paylaşılabilir bağlantı |
 | `/anket/<id>/oy/` | POST | Herkes | Oy ver |
 | `/anket/<id>/sil/` | POST | Sahibi | Onay sonrası sil. Başkası denerse 404 |
+| `/anket/<id>/bildir/` | GET, POST | Herkes | Anketi bildir |
 | `/anketlerim/` | GET | Üye | Kendi anketlerim |
 | `/kayit/` | GET, POST | Misafir | Kayıt. Başarılıysa otomatik giriş |
 | `/giris/` | GET, POST | Misafir | Giriş |
@@ -583,12 +584,12 @@ onayımdan sonra diğer sayfalara geç. Bittiğinde faz sonu rutinini uygula ve 
 
 **Claude Code'un yapacakları**
 
-- [ ] Bildirme (kurallar Bölüm 4'te): `Report` modeli (anket, sebep, not, bildiren, tarih), her ankette "Bildir" bağlantısı, admin'de liste
-- [ ] Admin'de tek tıkla anketi gizleme (`is_hidden`)
-- [ ] Kayıt formuna görünmez tuzak alan (honeypot)
-- [ ] Canlı ayarlar (`DEBUG=False` iken): `SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")`, güvenli oturum ve CSRF çerezleri, `ManifestStaticFilesStorage`
-- [ ] Hataların konsola loglanması (Vercel loglarında görünsün)
-- [ ] `vercel.json`: fonksiyon bölgesi veritabanına yakın olsun
+- [x] Bildirme (kurallar Bölüm 4'te): `Report` modeli (anket, sebep, not, bildiren, tarih), her ankette "Bildir" bağlantısı, admin'de liste
+- [x] Admin'de tek tıkla anketi gizleme (`is_hidden`)
+- [x] Kayıt formuna görünmez tuzak alan (honeypot)
+- [x] Canlı ayarlar (`DEBUG=False` iken): `SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")`, güvenli oturum ve CSRF çerezleri, `ManifestStaticFilesStorage`
+- [x] Hataların konsola loglanması (Vercel loglarında görünsün)
+- [x] `vercel.json`: fonksiyon bölgesi veritabanına yakın olsun
 
 ```json
 {
@@ -601,7 +602,7 @@ onayımdan sonra diğer sayfalara geç. Bittiğinde faz sonu rutinini uygula ve 
 
 **Senin yapacakların (sırayla)**
 
-1. [ ] GitHub'da özel (private) bir repo aç, kodu gönder.
+1. [x] GitHub'da özel (private) bir repo aç, kodu gönder.
 2. [ ] Supabase'de proje oluştur, bölge olarak **Frankfurt (eu-central-1)** seç, veritabanı parolasını sakla.
 3. [ ] Supabase proje ayarlarından **Data API'yi kapat** (sebebi Bölüm 5'te).
 4. [ ] Yerelde `.env.production` oluştur: `DATABASE_URL` olarak **Session pooler (5432)** adresini, `SECRET_KEY` olarak canlıda kullanacağın değeri yaz. Bu dosya commit edilmez, içeriğini Claude'a yapıştırma.

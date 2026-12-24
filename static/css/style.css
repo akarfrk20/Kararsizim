@@ -466,7 +466,17 @@ button.option:disabled {
   color: var(--ink-soft);
 }
 
-.poll-footer p { margin: 0; }
+.poll-footer p { margin: 0 auto 0 0; }
+
+.report-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.report-link:hover { text-decoration: underline; }
 
 /* Paylaşma JavaScript ister; yoksa düğme görünmez. */
 .share-button { display: none; }
@@ -525,6 +535,7 @@ button.option:disabled {
 }
 
 .panel-footer { margin: 20px 0 0; }
+.report-question { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 
 .form,
 .field {
@@ -565,6 +576,34 @@ button.option:disabled {
   list-style: none;
   color: var(--danger);
   font-weight: 600;
+}
+
+.field input[type="radio"] {
+  width: 22px;
+  min-height: 22px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.field fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field legend { padding: 0; font-weight: 700; }
+
+.field fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  font-weight: 400;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
 }
 
 .options {
