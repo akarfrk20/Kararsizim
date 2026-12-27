@@ -611,14 +611,16 @@ onayımdan sonra diğer sayfalara geç. Bittiğinde faz sonu rutinini uygula ve 
    ENV_FILE=.env.production python manage.py migrate
    ENV_FILE=.env.production python manage.py createsuperuser
    ```
-6. [ ] Vercel'de repoyu içe aktar. **Deploy'a basmadan önce** Bölüm 5'teki ortam değişkenlerini gir (`DATABASE_URL` için **Transaction pooler, 6543**).
-7. [ ] Yayınla. Adres belli olunca `CSRF_TRUSTED_ORIGINS` değerini düzelt ve yeniden yayınla.
+6. [x] Vercel'de repoyu içe aktar. **Deploy'a basmadan önce** Bölüm 5'teki ortam değişkenlerini gir (`DATABASE_URL` için **Transaction pooler, 6543**).
+7. [x] Yayınla. Adres belli olunca `CSRF_TRUSTED_ORIGINS` değerini düzelt ve yeniden yayınla.
 
 > Parolada `@`, `#`, `/` gibi karakterler varsa `DATABASE_URL` içinde URL kodlaması gerekir. En kolayı yalnızca harf ve rakamdan oluşan uzun bir parola üretmektir.
 
 > Sonraki her model değişikliğinde sıra: önce canlı migration (5. adımdaki ilk komut), sonra kodu gönder.
 
 > Data API kapalı olsa da ikinci kilit olarak tüm canlı tablolarda RLS açıktır (Django tablo sahibi olduğu için etkilenmez). Yeni tablo eklenince canlı migration'dan sonra onda da aç: `ALTER TABLE public.<tablo> ENABLE ROW LEVEL SECURITY;`
+
+> Canlı adres: https://kararsizim-nu-amber.vercel.app. `main` dalına gönderilen her kod kendiliğinden yayınlanır.
 
 **Kontrol listesi (canlı adreste)**
 - CSS yükleniyor, `/yonetim/` düzgün görünüyor
