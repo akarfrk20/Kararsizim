@@ -79,7 +79,7 @@
 - Giriş **e-posta + parola** ile yapılır.
 - Kullanıcı adı: 3-20 karakter, yalnızca `a-z`, `0-9` ve `_`. Büyük harf girilirse küçüğe çevrilir. Benzersizdir.
 - `@` ve `.` yasak olduğu için kimse yanlışlıkla e-postasını kullanıcı adı yapamaz.
-- Ayrılmış adlar alınamaz: `admin`, `yonetici`, `moderator`, `destek`, `kararsizim`.
+- Ayrılmış adlar alınamaz: `admin`, `yonetici`, `moderator`, `destek`, `kararsizim`. Bunlarla başlayan, biten veya rakamla benzetilen adlar da (`admin_1`, `4dmin`) alınamaz.
 - E-posta küçük harfe çevrilerek saklanır ve benzersizdir.
 - **E-posta hiçbir herkese açık sayfada, HTML kaynağında veya JSON yanıtında yer almaz.** Anketlerde yalnızca `@kullaniciadi` görünür.
 - Prototipte e-posta doğrulama ve "parolamı unuttum" yoktur (e-posta servisi gerektirir, bkz. Bölüm 11).

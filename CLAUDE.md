@@ -32,6 +32,7 @@ python manage.py test accounts.tests.test_setup.SetupTests.test_home_page_opens 
 - **Oylar:** Tek oy kuralını `Vote` üzerindeki veritabanı kısıtları sağlar. Oy ya üyeye ya imzalı `voter_id` çerezine aittir; girişte `polls/signals.py` çerez oylarını hesaba aktarır. `vote.js` aynı URL'ye `X-Requested-With: fetch` ile gönderir ve dönen `_poll_card.html` parçasını yerine koyar.
 - **Moderasyon:** `/anket/<id>/bildir/` bir `Report` kaydı açar (kişi başına bir). Yönetim panelindeki "Gizle" düğmesi (`polls/admin.py`) `Poll.is_hidden` değerini değiştirir.
 - **Sınırlar:** Giriş, kayıt, misafir oyu ve bildirimi `accounts/ratelimit.py` sayar; IP ve e-posta yalnızca özet olarak durur. Bildirilmiş anket silinince `Poll.deleted_at` dolar, kayıt kalır.
+- **CSP:** `config/middleware.py` satır içi `<script>` ve dış kaynaklı dosyaları engeller; JavaScript'i `static/js/` altına koy.
 - **Canlı:** Vercel + Supabase. `DEBUG=False` ayarları `config/settings.py` sonundadır; statik dosyalar manifestlidir, bu yüzden şablonlarda her zaman `{% static %}` kullan. Model değişikliğinde önce canlı migration, sonra push.
 - **Arayüz:** Sunucuda işlenen `templates/` ve `static/`, build adımı yok. JavaScript yalnızca iyileştirmedir: kayıt, anket ve oy onsuz da çalışmalı, kurallar sunucuda doğrulanmalı.
 - **Gizlilik:** E-posta hiçbir herkese açık sayfada, HTML'de veya JSON'da yer almaz; yalnızca `@kullaniciadi` görünür.

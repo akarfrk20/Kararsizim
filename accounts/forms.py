@@ -4,7 +4,18 @@ from django.contrib.auth.forms import AuthenticationForm, BaseUserCreationForm, 
 
 from .models import User
 
-RESERVED_USERNAMES = {"admin", "yonetici", "moderator", "destek", "kararsizim"}
+RESERVED_WORDS = ("admin", "yonetici", "moderator", "destek", "kararsizim")
+LOOKALIKES = str.maketrans("01345", "oieas", "_")
+
+
+def looks_official(username):
+    """`admin_1`, `4dmin`, `kararsizim_destek` gibi yetkili sanılacak adlar.
+
+    Yalnızca başa ve sona bakılır; `badminton` gibi adlar serbesttir.
+    """
+    name = username.translate(LOOKALIKES)
+    return name.startswith(RESERVED_WORDS) or name.endswith(RESERVED_WORDS)
+
 
 REQUIRED_MESSAGE = "Bu alanı doldurmalısın."
 INVALID_EMAIL_MESSAGE = "Geçerli bir e-posta adresi yazmalısın."
@@ -58,7 +69,7 @@ class SignupForm(BaseUserCreationForm):
 
     def clean_username(self):
         username = self.cleaned_data["username"]
-        if username in RESERVED_USERNAMES:
+        if looks_official(username):
             raise forms.ValidationError("Bu kullanıcı adı kullanılamaz.")
         return username
 
