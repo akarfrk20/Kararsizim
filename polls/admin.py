@@ -16,6 +16,8 @@ def visibility_button(poll):
     Yönetim listesi zaten CSRF anahtarı taşıyan bir formdur; `formaction` o formu
     gizleme adresine gönderir.
     """
+    if poll.deleted_at:
+        return "Sahibi sildi"
     return format_html(
         '<button type="submit" class="button" formaction="{}" name="hide" value="{}">{}</button>',
         reverse("admin:polls_poll_visibility", args=[poll.pk]),
@@ -37,6 +39,7 @@ class PollAdmin(admin.ModelAdmin):
     list_select_related = ["author"]
     search_fields = ["question", "author__username"]
     raw_id_fields = ["author"]
+    readonly_fields = ["deleted_at"]
     inlines = [OptionInline]
 
     def get_queryset(self, request):

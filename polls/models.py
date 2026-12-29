@@ -5,8 +5,11 @@ from django.db.models import Count, Prefetch, Q
 
 class PollQuerySet(models.QuerySet):
     def visible(self):
-        """Yöneticinin gizlemediği, herkese açık anketler."""
-        return self.filter(is_hidden=False)
+        """Yöneticinin gizlemediği, sahibinin silmediği, herkese açık anketler."""
+        return self.not_deleted().filter(is_hidden=False)
+
+    def not_deleted(self):
+        return self.filter(deleted_at=None)
 
     def for_cards(self):
         """Kart için gereken her şey; `services.prepare_cards` ile birlikte kullanılır."""
@@ -21,6 +24,8 @@ class Poll(models.Model):
     question = models.CharField("soru", max_length=200)
     description = models.TextField("açıklama", max_length=500, blank=True)
     is_hidden = models.BooleanField("gizli", default=False)  # moderasyon
+    # Bildirilmiş anketi sahibi silerse dolar; yönetici inceleyene kadar kayıt kalır.
+    deleted_at = models.DateTimeField("sahibi sildi", null=True, blank=True, editable=False)
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
     objects = PollQuerySet.as_manager()

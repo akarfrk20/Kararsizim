@@ -1,6 +1,6 @@
 <details class="delete">
   <summary>Anketi sil</summary>
-  <p>Bu anket ve tüm oyları silinecek. Geri alınamaz.</p>
+  <p>Bu anket ve tüm oyları silinecek. Geri alınamaz. Hakkında bildirim varsa bir kopyasını yalnızca yönetici, inceleme için görür.</p>
   <form method="post" action="{% url 'poll_delete' poll.pk %}">
     {% csrf_token %}
     <button type="submit" class="button button-danger">Evet, sil</button>

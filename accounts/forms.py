@@ -1,4 +1,5 @@
 from django import forms
+from django.contrib.admin.forms import AdminAuthenticationForm
 from django.contrib.auth.forms import AuthenticationForm, BaseUserCreationForm, UsernameField
 
 from .models import User
@@ -62,7 +63,18 @@ class SignupForm(BaseUserCreationForm):
         return username
 
 
-class LoginForm(AuthenticationForm):
+class LoginLimitMixin:
+    def get_invalid_login_error(self):
+        if getattr(self.request, "login_limited", False):
+            return forms.ValidationError("Çok fazla deneme yapıldı. 15 dakika sonra tekrar dene.")
+        return super().get_invalid_login_error()
+
+
+class AdminLoginForm(LoginLimitMixin, AdminAuthenticationForm):
+    pass
+
+
+class LoginForm(LoginLimitMixin, AuthenticationForm):
     username = forms.EmailField(
         label="E-posta",
         widget=forms.EmailInput(attrs={"autocomplete": "email", "autofocus": True}),

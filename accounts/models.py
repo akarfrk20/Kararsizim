@@ -33,3 +33,11 @@ class User(AbstractUser):
         self.email = self.email.lower()
         self.username = self.username.lower()
         super().save(*args, **kwargs)
+
+
+class RateLimit(models.Model):
+    """Kısa süreli deneme sayacı; bkz. `ratelimit.py`."""
+
+    key = models.CharField(max_length=64, unique=True)
+    count = models.PositiveIntegerField(default=0)
+    expires_at = models.DateTimeField(db_index=True)

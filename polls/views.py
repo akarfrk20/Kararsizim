@@ -83,7 +83,7 @@ class MyPollsView(LoginRequiredMixin, ListView):
     page_kwarg = "sayfa"
 
     def get_queryset(self):
-        return Poll.objects.filter(author=self.request.user).for_cards()
+        return Poll.objects.not_deleted().filter(author=self.request.user).for_cards()
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -101,8 +101,11 @@ def vote(request, pk):
         raise Http404
 
     voter = services.identify_voter(request)
-    voted = services.cast_vote(option, **voter)
-    notice = "" if voted else "Bu ankette zaten oy verdin."
+    notice = ""
+    if not services.hit_guest_limit(request, voter, "guest_vote", poll.pk):
+        notice = "Bu ağdan bu ankete çok fazla misafir oyu geldi. Giriş yapıp oy verebilirsin."
+    elif not services.cast_vote(option, **voter):
+        notice = "Bu ankette zaten oy verdin."
 
     if request.headers.get("X-Requested-With") == "fetch":
         poll = get_object_or_404(Poll.objects.visible().for_cards(), pk=pk)
@@ -128,6 +131,9 @@ class ReportView(FormView):
 
     def form_valid(self, form):
         voter = services.identify_voter(self.request)
+        if not services.hit_guest_limit(self.request, voter, "guest_report"):
+            form.add_error(None, "Bu ağdan çok fazla bildirim geldi. Bir saat sonra tekrar dene.")
+            return self.form_invalid(form)
         if services.report_poll(self.poll, **form.cleaned_data, **voter):
             messages.success(self.request, "Teşekkürler, bildirimini aldık. İnceleyeceğiz.")
         else:
@@ -144,6 +150,7 @@ class ReportView(FormView):
 @require_POST
 def delete_poll(request, pk):
     # Sahibi olmayan herkes (misafir dahil) 404 görür.
-    get_object_or_404(Poll, pk=pk, author_id=request.user.pk).delete()
+    poll = get_object_or_404(Poll.objects.not_deleted(), pk=pk, author_id=request.user.pk)
+    services.delete_poll(poll)
     messages.success(request, "Anketin silindi.")
     return redirect("my_polls")

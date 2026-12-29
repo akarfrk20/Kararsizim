@@ -106,11 +106,17 @@
 ### Bildirme (Faz 5)
 - Misafirler dahil herkes bildirebilir. Hazır sebeplerden biri seçilir, isteğe bağlı kısa not eklenir.
 - Kişi başına (üye veya `voter_id` çerezi) anket başına bir bildirim.
+- Sahibi bildirilmiş bir anketi silerse anket herkesten kaybolur, ama yönetici kalıcı olarak silene kadar yönetim panelinde "Sahibi sildi" notuyla kalır.
 
 ### Üye olmayanın oyu
 - İlk oyda tarayıcıya rastgele bir kimlik (UUID) içeren, imzalı ve `HttpOnly` bir çerez yazılır (`voter_id`, 1 yıl). Tekrar oy bununla engellenir.
 - Kişi sonradan giriş yapar veya kayıt olursa bu çerezle verdiği oylar hesabına aktarılır. Aynı ankette hesabının zaten oyu varsa anonim oy silinir.
-- **Bilinen ve kabul edilen sınır:** Çerezini silen, gizli sekme açan veya hesabından çıkan biri tekrar oy verebilir. Üyeliksiz oylamada bunu tamamen önlemek mümkün değildir. Prototipte IP adresi veya cihaz parmak izi **toplanmaz**.
+- **Bilinen ve kabul edilen sınır:** Çerezini silen, gizli sekme açan veya hesabından çıkan biri tekrar oy verebilir. Üyeliksiz oylamada bunu tamamen önlemek mümkün değildir. IP adresi ve cihaz parmak izi **kaydedilmez** (bkz. Deneme sınırları).
+
+### Deneme sınırları
+- Yanlış parola: aynı ağdan aynı hesaba 15 dakikada 5, aynı ağdan toplam 50. Site ve yönetim girişi ortak sayılır.
+- Kayıt: ağ başına saatte 10. Misafir oyu: anket ve ağ başına saatte 30. Misafir bildirimi: ağ başına saatte 10. Oy ve bildirim sınırı üyelere uygulanmaz.
+- IP ve e-posta yazılmaz; sayaçta yalnızca `SECRET_KEY` ile üretilmiş özet durur. Süresi dolan sayaçlar, yeni sayaç açılınca silinir.
 
 ---
 
@@ -294,6 +300,7 @@ class Poll(models.Model):
     question = models.CharField("soru", max_length=200)
     description = models.TextField("açıklama", max_length=500, blank=True)
     is_hidden = models.BooleanField("gizli", default=False)  # moderasyon
+    deleted_at = models.DateTimeField("sahibi sildi", null=True, blank=True, editable=False)
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:
@@ -362,7 +369,8 @@ class Vote(models.Model):
 - Seçeneği her zaman ankete bağlı olarak getir (`poll.options` içinden). Başka anketin seçeneğine oy verilememeli.
 - Oy sayıları ayrı bir alanda tutulmaz, `Count` ile hesaplanır.
 - Akışta `select_related("author")` ve `prefetch_related` kullan. Sorgu sayısı anket sayısıyla artmamalı.
-- Herkese açık tüm sorgular `is_hidden=False` ile süzülür.
+- Herkese açık tüm sorgular `is_hidden=False` ve `deleted_at=None` ile süzülür (`visible()`).
+- `accounts.RateLimit` (`key`, `count`, `expires_at`) deneme sayaçlarını tutar.
 
 ---
 

@@ -6,6 +6,8 @@ from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 
+from accounts import ratelimit
+
 from .models import Option, Poll, Report, Vote
 
 DAILY_POLL_LIMIT = 10
@@ -23,7 +25,7 @@ def create_poll(author, question, description, options):
     # Kullanıcı satırını kilitle: aynı anda gelen istekler sınırı aşamasın.
     get_user_model().objects.select_for_update().get(pk=author.pk)
     since = timezone.now() - timedelta(hours=24)
-    if author.polls.filter(created_at__gt=since).count() >= DAILY_POLL_LIMIT:
+    if author.polls.not_deleted().filter(created_at__gt=since).count() >= DAILY_POLL_LIMIT:
         raise PollLimitReached
     poll = Poll.objects.create(author=author, question=question, description=description)
     Option.objects.bulk_create(
@@ -64,6 +66,13 @@ def identify_voter(request):
     return {"user": None, "voter_key": request.voter_key}
 
 
+def hit_guest_limit(request, voter, name, *parts):
+    """Çerezini silip tekrar deneyen misafiri sınırlar. Üyelere uygulanmaz."""
+    if voter["user"]:
+        return True
+    return ratelimit.hit(name, ratelimit.client_network(request), *parts)
+
+
 def cast_vote(option, user=None, voter_key=""):
     """Oyu kaydeder. Kişi bu ankette zaten oy verdiyse False döner."""
     try:
@@ -87,6 +96,18 @@ def report_poll(poll, reason, note="", user=None, voter_key=""):
     except IntegrityError:
         return False
     return True
+
+
+@transaction.atomic
+def delete_poll(poll):
+    """Anketi siler. Bildirilmişse yalnızca yönetici görür; kanıt kaybolmaz."""
+    # Kilit, silme sırasında gelen bildirimi bekletir.
+    poll = Poll.objects.select_for_update().get(pk=poll.pk)
+    if poll.reports.exists():
+        poll.deleted_at = timezone.now()
+        poll.save(update_fields=["deleted_at"])
+    else:
+        poll.delete()
 
 
 @transaction.atomic

@@ -9,6 +9,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.generic import FormView
 
+from . import ratelimit
 from .forms import LoginForm, SignupForm
 
 
@@ -40,6 +41,9 @@ class SignupView(GuestPageMixin, FormView):
     next_page = "home"
 
     def form_valid(self, form):
+        if not ratelimit.hit("signup", ratelimit.client_network(self.request)):
+            form.add_error(None, "Bu ağdan çok fazla hesap açıldı. Bir saat sonra tekrar dene.")
+            return self.form_invalid(form)
         user = form.save()
         login(self.request, user)
         messages.success(self.request, f"Hoş geldin, @{user.username}!")

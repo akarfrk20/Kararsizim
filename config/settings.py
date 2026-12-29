@@ -77,6 +77,9 @@ else:
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "accounts.User"
+AUTHENTICATION_BACKENDS = ["accounts.backends.RateLimitedBackend"]
+# Ziyaretçinin IP adresini taşıyan başlık (accounts/ratelimit.py).
+CLIENT_IP_HEADER = "REMOTE_ADDR"
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "home"
@@ -103,6 +106,7 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 if not DEBUG:
     # Vercel HTTPS'i kendisi sonlandırır ve özgün protokolü bu başlıkla iletir.
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    CLIENT_IP_HEADER = "HTTP_X_VERCEL_FORWARDED_FOR"
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
 
